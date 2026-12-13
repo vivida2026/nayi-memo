@@ -7,33 +7,33 @@
 <link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/nayi-memo/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://vivida2026.github.io/nayi-memo/icon-180.png">
 <link rel="manifest" href="https://vivida2026.github.io/nayi-memo/manifest.json">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f2" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1a" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2edf8" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1a2e" />
 <title>나의 메모</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f2f2f2; --bg2:#e4e4e4;
-    --card:#ffffff; --card-memo:#ffffff; --card-place:#f7f7f7;
-    --ink:#2b2b2b; --ink-soft:#4a4a4a; --ink-faint:#6e6e6e;
-    --amber:#5a5a5a; --amber-deep:#3d3d3d; --amber-soft:#e8e8e8;
-    --line:#d8d8d8; --chip:#ffffff;
-    --shadow:0 3px 10px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.06);
+    --bg:#f2edf8; --bg2:#e7def5;
+    --card:#ffffff; --card-memo:#ffffff; --card-place:#faf7ff;
+    --ink:#2e2a3d; --ink-soft:#4a4360; --ink-faint:#6a6184;
+    --amber:#6d5a9e; --amber-deep:#4f3f7a; --amber-soft:#e7def5;
+    --line:#d9cfee; --chip:#ffffff;
+    --shadow:0 3px 10px rgba(79,63,122,.12),0 1px 3px rgba(79,63,122,.08);
     --danger:#b23a2e; --green:#3e7a52;
-    --composer:#fafafa;
+    --composer:#f8f5fc;
   }
   @media (prefers-color-scheme:dark){
     :root{
-      --bg:#1a1a1a; --bg2:#242424;
-      --card:#2b2b2b; --card-memo:#2b2b2b; --card-place:#313131;
-      --ink:#f2f2f2; --ink-soft:#d6d6d6; --ink-faint:#ababab;
-      --amber:#c4c4c4; --amber-deep:#e6e6e6; --amber-soft:#3a3a3a;
-      --line:#474747; --chip:#2e2e2e;
+      --bg:#1e1a2e; --bg2:#2a2342;
+      --card:#2c2642; --card-memo:#2c2642; --card-place:#332b4d;
+      --ink:#f2edf8; --ink-soft:#d8cfee; --ink-faint:#b3a6d1;
+      --amber:#b8a6e3; --amber-deep:#e7def5; --amber-soft:#3d3460;
+      --line:#4a4068; --chip:#332b4d;
       --shadow:0 3px 10px rgba(0,0,0,.45);
-      --danger:#ff9a8a; --green:#9fd6ae;
-      --composer:#212121;
+      --danger:#ff9aab; --green:#9fd6ae;
+      --composer:#241e38;
     }
   }
   *{box-sizing:border-box}
@@ -55,12 +55,12 @@
   header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
   .title-row{display:flex;align-items:center;gap:10px;min-width:0}
   .note-icon{width:36px;height:36px;flex:none;border-radius:6px 6px 14px 6px;
-    background:linear-gradient(160deg,#dcdcdc,#b5b5b5);position:relative;
+    background:linear-gradient(160deg,#cbbbe9,#8a74b8);position:relative;
     box-shadow:var(--shadow);transform:rotate(-4deg)}
-  .note-icon::before{content:"";position:absolute;left:8px;right:8px;top:11px;height:3px;border-radius:2px;background:rgba(61,61,61,.45);
-    box-shadow:0 8px 0 rgba(61,61,61,.35),0 16px 0 rgba(61,61,61,.25)}
+  .note-icon::before{content:"";position:absolute;left:8px;right:8px;top:11px;height:3px;border-radius:2px;background:rgba(79,63,122,.5);
+    box-shadow:0 8px 0 rgba(79,63,122,.4),0 16px 0 rgba(79,63,122,.3)}
   .note-icon::after{content:"";position:absolute;right:0;bottom:0;width:14px;height:14px;
-    background:linear-gradient(315deg,var(--bg) 49%,rgba(61,61,61,.28) 50%,#ededed 60%);border-radius:0 0 14px 0}
+    background:linear-gradient(315deg,var(--bg) 49%,rgba(79,63,122,.3) 50%,#e7def5 60%);border-radius:0 0 14px 0}
   h1{font-family:"Noto Sans KR",sans-serif;font-size:27px;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
   .subtitle{margin:4px 0 0;font-size:13.5px;font-weight:500;white-space:nowrap;color:var(--ink-soft)}
   .head-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
@@ -71,8 +71,10 @@
   .share-btn svg{width:15px;height:15px}
   .share-btn:active{transform:scale(.97)}
 
-  .notice{margin:14px 2px 0;font-size:13px;font-weight:500;color:var(--ink-faint);display:flex;gap:6px;align-items:center}
-  .notice svg{width:14px;height:14px;flex:none}
+  .notice{margin:14px 0 0;font-size:13.5px;font-weight:700;line-height:1.55;color:var(--amber-deep);
+    background:var(--amber-soft);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;
+    display:flex;gap:8px;align-items:flex-start}
+  .notice svg{width:16px;height:16px;flex:none;margin-top:2px}
 
   /* ---------- search + filters ---------- */
   .search{margin-top:14px;position:relative}
@@ -86,7 +88,7 @@
     background:var(--chip);font-size:14.5px;font-weight:700;color:var(--ink-soft);transition:all .15s}
   .filter-chip .cnt{font-weight:500;font-size:12.5px;opacity:.75;margin-left:3px}
   .filter-chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#ffffff;box-shadow:var(--shadow)}
-  @media (prefers-color-scheme:dark){.filter-chip[aria-pressed="true"]{color:#1a1a1a}}
+  @media (prefers-color-scheme:dark){.filter-chip[aria-pressed="true"]{color:#1e1a2e}}
 
   /* ---------- cards ---------- */
   #list{display:flex;flex-direction:column;gap:16px;margin-top:20px}
@@ -95,15 +97,15 @@
   .card.memo{background:var(--card-memo);transform:rotate(-.35deg)}
   .card.place{background:var(--card-place);transform:rotate(.3deg)}
   .card::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-1.5deg);
-    width:84px;height:20px;border-radius:2px;background:rgba(180,180,180,.55);
-    border-left:1px dashed rgba(90,90,90,.25);border-right:1px dashed rgba(90,90,90,.25)}
-  @media (prefers-color-scheme:dark){.card::before{background:rgba(190,190,190,.28)}}
+    width:84px;height:20px;border-radius:2px;background:rgba(185,166,227,.5);
+    border-left:1px dashed rgba(109,90,158,.3);border-right:1px dashed rgba(109,90,158,.3)}
+  @media (prefers-color-scheme:dark){.card::before{background:rgba(184,166,227,.28)}}
   .card.visited{opacity:.58;filter:saturate(.55)}
   .card-top{display:flex;align-items:center;gap:8px}
   .badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.3px;white-space:nowrap;flex:none}
   .badge.memo{background:var(--amber-soft);color:var(--amber-deep)}
-  .badge.place{background:#e2e2e2;color:#3d3d3d}
-  @media (prefers-color-scheme:dark){.badge.place{background:#3a3a3a;color:#e6e6e6}}
+  .badge.place{background:#e0d4f7;color:#4f3f7a}
+  @media (prefers-color-scheme:dark){.badge.place{background:#3d3460;color:#e7def5}}
   .badge.done{background:#e2efe4;color:var(--green)}
   @media (prefers-color-scheme:dark){.badge.done{background:#22382a}}
   .date{font-size:13px;font-weight:500;color:var(--ink-faint)}
@@ -143,9 +145,9 @@
   .calendar{margin-top:30px;background:var(--card);border:1px solid var(--line);
     border-radius:6px 18px 18px 18px;padding:20px 14px 14px;box-shadow:var(--shadow);position:relative}
   .calendar::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(1.5deg);
-    width:84px;height:20px;border-radius:2px;background:rgba(180,180,180,.55);
-    border-left:1px dashed rgba(90,90,90,.25);border-right:1px dashed rgba(90,90,90,.25)}
-  @media (prefers-color-scheme:dark){.calendar::before{background:rgba(190,190,190,.28)}}
+    width:84px;height:20px;border-radius:2px;background:rgba(185,166,227,.5);
+    border-left:1px dashed rgba(109,90,158,.3);border-right:1px dashed rgba(109,90,158,.3)}
+  @media (prefers-color-scheme:dark){.calendar::before{background:rgba(184,166,227,.28)}}
   .cal-head{display:flex;align-items:center;gap:6px}
   .cal-title{font-family:"Noto Sans KR",sans-serif;font-size:22px;font-weight:700;line-height:1;margin:0 auto 0 6px}
   .cal-nav{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;
@@ -156,21 +158,21 @@
     background:var(--chip);font-size:13.5px;font-weight:700;color:var(--amber-deep);flex:none}
   .cal-week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:14px}
   .cal-week span{text-align:center;font-size:13px;font-weight:700;color:var(--ink-faint);padding:4px 0}
-  .cal-week span:first-child{color:#555555}
-  .cal-week span:last-child{color:#8a8a8a}
+  .cal-week span:first-child{color:#b04a6e}
+  .cal-week span:last-child{color:#6d5a9e}
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:2px}
   .cal-blank{min-height:48px}
   .cal-day{min-height:48px;border:none;background:transparent;border-radius:12px;padding:5px 0 3px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
     font-size:15.5px;font-weight:500;color:var(--ink);transition:background .15s}
-  .cal-day.sun{color:#555555}
-  .cal-day.sat{color:#8a8a8a}
+  .cal-day.sun{color:#b04a6e}
+  .cal-day.sat{color:#6d5a9e}
   .cal-day .mark{height:15px;line-height:15px;font-size:10.5px;font-weight:700;color:var(--amber-deep);letter-spacing:.5px}
   .cal-day.has{background:var(--amber-soft);font-weight:700;color:var(--amber-deep)}
   .cal-day.today{box-shadow:inset 0 0 0 2px var(--amber)}
   .cal-day.selected{background:var(--amber);color:#ffffff}
   .cal-day.selected .mark{color:#ffffff}
-  @media (prefers-color-scheme:dark){.cal-day.selected{color:#1a1a1a}.cal-day.selected .mark{color:#1a1a1a}}
+  @media (prefers-color-scheme:dark){.cal-day.selected{color:#1e1a2e}.cal-day.selected .mark{color:#1e1a2e}}
   .cal-day:active{transform:scale(.96)}
   .cal-foot{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);
     display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -182,14 +184,14 @@
   /* ---------- composer ---------- */
   .composer{position:fixed;left:0;right:0;bottom:0;z-index:30;
     background:var(--composer);border-top:1.5px solid var(--line);
-    box-shadow:0 -6px 24px rgba(0,0,0,.10);
+    box-shadow:0 -6px 24px rgba(79,63,122,.14);
     padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .composer-inner{max-width:648px;margin:0 auto}
   .composer-row1{display:flex;align-items:center;gap:8px}
   .type-chip{min-height:38px;padding:7px 15px;border-radius:999px;border:1.5px solid var(--line);
     background:var(--chip);font-size:14px;font-weight:700;color:var(--ink-soft)}
   .type-chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#ffffff}
-  @media (prefers-color-scheme:dark){.type-chip[aria-pressed="true"]{color:#1a1a1a}}
+  @media (prefers-color-scheme:dark){.type-chip[aria-pressed="true"]{color:#1e1a2e}}
   .photo-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 13px;
     border-radius:999px;border:1.5px dashed var(--amber);background:transparent;
     font-size:13.5px;font-weight:700;color:var(--amber-deep)}
@@ -212,14 +214,14 @@
     background:var(--card);font-size:13px;font-weight:700;color:var(--danger)}
   .save-btn{width:100%;margin-top:10px;min-height:52px;border:none;border-radius:16px;
     background:var(--amber);color:#ffffff;font-size:17px;font-weight:700;letter-spacing:.5px;
-    box-shadow:0 4px 14px rgba(0,0,0,.28)}
-  @media (prefers-color-scheme:dark){.save-btn{color:#1a1a1a}}
+    box-shadow:0 4px 14px rgba(109,90,158,.4)}
+  @media (prefers-color-scheme:dark){.save-btn{color:#1e1a2e}}
   .save-btn:active{transform:scale(.985)}
   .save-btn:disabled{opacity:.55}
   #spacer{height:230px}
 
   /* ---------- modal / sheet ---------- */
-  .overlay{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.45);display:none;
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(30,26,46,.45);display:none;
     align-items:flex-end;justify-content:center}
   .overlay.show{display:flex}
   .sheet{background:var(--composer);width:100%;max-width:680px;max-height:92dvh;overflow-y:auto;
@@ -238,19 +240,19 @@
   .sheet-actions{display:flex;gap:10px;margin-top:22px}
   .btn{flex:1;min-height:52px;border-radius:16px;font-size:16px;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft)}
   .btn.primary{background:var(--amber);border-color:var(--amber);color:#ffffff}
-  @media (prefers-color-scheme:dark){.btn.primary{color:#1a1a1a}}
+  @media (prefers-color-scheme:dark){.btn.primary{color:#1e1a2e}}
   .btn.danger-solid{background:var(--danger);border-color:var(--danger);color:#fff}
   .confirm-text{font-size:15.5px;line-height:1.65;margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
 
-  .lightbox{position:fixed;inset:0;z-index:60;background:rgba(12,12,12,.92);display:none;align-items:center;justify-content:center;padding:20px}
+  .lightbox{position:fixed;inset:0;z-index:60;background:rgba(20,16,34,.92);display:none;align-items:center;justify-content:center;padding:20px}
   .lightbox.show{display:flex}
   .lightbox img{max-width:100%;max-height:88dvh;border-radius:12px}
   .lightbox-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;
-    border-radius:50%;border:none;background:rgba(242,242,242,.16);color:#f2f2f2;display:grid;place-items:center}
+    border-radius:50%;border:none;background:rgba(242,237,248,.16);color:#f2edf8;display:grid;place-items:center}
   .lightbox-close svg{width:22px;height:22px}
 
   .toast{position:fixed;left:50%;transform:translate(-50%,16px);z-index:70;opacity:0;pointer-events:none;
-    background:#2b2b2b;color:#f2f2f2;font-size:14.5px;font-weight:700;padding:12px 20px;border-radius:999px;
+    background:#2e2a3d;color:#f2edf8;font-size:14.5px;font-weight:700;padding:12px 20px;border-radius:999px;
     box-shadow:0 8px 24px rgba(0,0,0,.28);transition:all .25s;max-width:calc(100vw - 40px);text-align:center;word-break:keep-all}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}.card{transform:none}}
@@ -277,7 +279,7 @@
 
   <p class="notice">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-    로그인 없이, 기록은 이 폰 브라우저에만 저장돼요.
+    <span>기록은 이 휴대폰 브라우저에 저장돼요. 다른 주소나 다른 브라우저에서는 안 보여요.</span>
   </p>
 
   <div class="search">
@@ -417,6 +419,7 @@
 (function(){
   "use strict";
   var KEY = "nayi-memo-v1";
+  var loadFailed = false;
   var records = load();
   var filter = "all";
   var composerType = "memo";
@@ -433,19 +436,25 @@
   var listEl = $("list"), searchEl = $("searchInput");
 
   function load(){
+    var raw = null;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ loadFailed = true; return []; }
+    if(!raw) return [];
     try{
-      var raw = localStorage.getItem(KEY);
-      if(!raw) return [];
       var arr = JSON.parse(raw);
-      return Array.isArray(arr) ? arr : [];
-    }catch(e){ return []; }
+      if(Array.isArray(arr)) return arr;
+      throw new Error("not an array");
+    }catch(e){
+      loadFailed = true;
+      try{ localStorage.setItem(KEY + "-backup", raw); }catch(e2){}
+      return [];
+    }
   }
   function save(){
     try{
       localStorage.setItem(KEY, JSON.stringify(records));
       return true;
     }catch(e){
-      toast("저장 공간이 부족해요. 사진이 많은 기록을 지워보세요.");
+      toast("저장에 실패했어요. 저장 공간이 부족할 수 있어요. 사진이 많은 기록을 지워보세요.");
       return false;
     }
   }
@@ -838,9 +847,11 @@
     if(act === "pin"){
       rec.pinned = !rec.pinned;
       if(save()){ render(); toast(rec.pinned ? "위에 고정했어요." : "고정을 풀었어요."); }
+      else { rec.pinned = !rec.pinned; render(); }
     } else if(act === "visited"){
       rec.visited = !rec.visited;
       if(save()){ render(); toast(rec.visited ? "다녀왔어요로 표시했어요." : "다시 가고 싶은 곳으로 되돌렸어요."); }
+      else { rec.visited = !rec.visited; render(); }
     } else if(act === "photo"){
       $("lightboxImg").src = rec.photo;
       $("lightbox").classList.add("show");
@@ -921,11 +932,13 @@
   $("deleteCancelBtn").addEventListener("click", closeDelete);
   $("deleteOverlay").addEventListener("click", function(e){ if(e.target === this) closeDelete(); });
   $("deleteConfirmBtn").addEventListener("click", function(){
+    var before = records;
     records = records.filter(function(r){ return r.id !== deletingId; });
-    save();
+    var ok = save();
+    if(!ok) records = before;
     closeDelete();
     render();
-    toast("지웠어요.");
+    if(ok) toast("지웠어요.");
   });
 
   /* ---------- lightbox ---------- */
@@ -951,6 +964,9 @@
   });
 
   render();
+  if(loadFailed){
+    toast("저장된 기록을 불러오지 못했어요. 새 기록을 적으면 이전 기록은 덮어써져요.");
+  }
 })();
 </script>
 </body>

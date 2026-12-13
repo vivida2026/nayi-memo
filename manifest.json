@@ -6,8 +6,8 @@
   "scope": "https://vivida2026.github.io/nayi-memo/",
   "display": "standalone",
   "lang": "ko",
-  "background_color": "#eaf2fb",
-  "theme_color": "#eaf2fb",
+  "background_color": "#f2f2f2",
+  "theme_color": "#f2f2f2",
   "icons": [
     {
       "src": "https://vivida2026.github.io/nayi-memo/icon-192.png",

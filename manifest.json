@@ -1,0 +1,25 @@
+{
+  "name": "나의 메모",
+  "short_name": "나의 메모",
+  "description": "메모와 가고 싶은 곳을 기록해요.",
+  "start_url": "https://vivida2026.github.io/nayi-memo/",
+  "scope": "https://vivida2026.github.io/nayi-memo/",
+  "display": "standalone",
+  "background_color": "#fdf0f3",
+  "theme_color": "#fdf0f3",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "https://vivida2026.github.io/nayi-memo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://vivida2026.github.io/nayi-memo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

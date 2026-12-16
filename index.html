@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/nayi-memo/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://vivida2026.github.io/nayi-memo/icon-180.png">
-<link rel="manifest" href="https://vivida2026.github.io/nayi-memo/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/nayi-memo/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://vivida2026.github.io/nayi-memo/icon-180.png" />
+<link rel="manifest" href="https://vivida2026.github.io/nayi-memo/manifest.json" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2edf8" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1a2e" />
 <title>나의 메모</title>
@@ -181,6 +181,16 @@
   .cal-clear{min-height:38px;padding:7px 16px;border-radius:999px;border:1.5px solid var(--amber);
     background:var(--card);font-size:13.5px;font-weight:700;color:var(--amber-deep)}
 
+  /* ---------- record transfer ---------- */
+  .transfer{margin-top:22px;text-align:center}
+  .transfer p{margin:0 0 10px;font-size:13px;font-weight:500;line-height:1.6;color:var(--ink-faint)}
+  .transfer-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .transfer-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;
+    border-radius:999px;border:1.5px solid var(--line);background:var(--card);
+    font-size:13.5px;font-weight:700;color:var(--amber-deep);box-shadow:var(--shadow)}
+  .transfer-btn svg{width:15px;height:15px;flex:none}
+  .transfer-btn:active{transform:scale(.97)}
+
   /* ---------- composer ---------- */
   .composer{position:fixed;left:0;right:0;bottom:0;z-index:30;
     background:var(--composer);border-top:1.5px solid var(--line);
@@ -321,6 +331,20 @@
     </div>
   </section>
 
+  <section class="transfer" aria-label="기록 옮기기">
+    <p>다른 주소에서 쓴 기록을 여기로 옮길 때 써요.<br>그쪽에서 복사하고, 여기서 붙여넣으면 돼요.</p>
+    <div class="transfer-btns">
+      <button class="transfer-btn" type="button" id="copyRecordsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        기록 복사하기
+      </button>
+      <button class="transfer-btn" type="button" id="pasteRecordsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+        기록 붙여넣기
+      </button>
+    </div>
+  </section>
+
   <div id="spacer"></div>
 </div>
 
@@ -402,6 +426,20 @@
     <div class="sheet-actions">
       <button class="btn" type="button" id="deleteCancelBtn">취소</button>
       <button class="btn danger-solid" type="button" id="deleteConfirmBtn">지우기</button>
+    </div>
+  </div>
+</div>
+
+<!-- paste records -->
+<div class="overlay" id="pasteOverlay" role="dialog" aria-modal="true" aria-labelledby="pasteTitle">
+  <div class="sheet">
+    <h2 id="pasteTitle">기록 붙여넣기</h2>
+    <p class="hint">다른 주소의 '나의 메모'에서 '기록 복사하기'로 복사한 내용을 아래 칸에 붙여넣어 주세요. 지금 기록과 합쳐지고, 같은 기록은 한 번만 남아요.</p>
+    <label for="pasteText">복사한 기록</label>
+    <textarea id="pasteText" placeholder="여기에 길게 눌러 붙여넣어 주세요" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="sheet-actions">
+      <button class="btn" type="button" id="pasteCancelBtn">취소</button>
+      <button class="btn primary" type="button" id="pasteConfirmBtn">합치기</button>
     </div>
   </div>
 </div>
@@ -762,7 +800,7 @@
     });
   });
   document.addEventListener("paste", function(e){
-    if($("editOverlay").classList.contains("show")) return;
+    if($("editOverlay").classList.contains("show") || $("pasteOverlay").classList.contains("show")) return;
     var items = (e.clipboardData || {}).items || [];
     for(var i=0;i<items.length;i++){
       if(items[i].type && items[i].type.indexOf("image/") === 0){
@@ -946,16 +984,113 @@
   $("lightboxClose").addEventListener("click", closeLightbox);
   $("lightbox").addEventListener("click", function(e){ if(e.target === this) closeLightbox(); });
   document.addEventListener("keydown", function(e){
-    if(e.key === "Escape"){ closeLightbox(); closeEdit(); closeDelete(); }
+    if(e.key === "Escape"){ closeLightbox(); closeEdit(); closeDelete(); closePaste(); }
+  });
+
+  /* ---------- record transfer (copy / paste between addresses) ---------- */
+  function copyTextFallback(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  $("copyRecordsBtn").addEventListener("click", function(){
+    if(!records.length){
+      toast("복사할 기록이 아직 없어요.");
+      return;
+    }
+    var raw = null;
+    try{ raw = localStorage.getItem(KEY); }catch(e){}
+    var text = raw || JSON.stringify(records);
+    var done = function(){ toast("복사됐어요. 옮길 주소에서 '기록 붙여넣기'를 눌러주세요."); };
+    var fail = function(){ toast("복사에 실패했어요. 다시 눌러보세요."); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){
+        if(copyTextFallback(text)) done(); else fail();
+      });
+    } else if(copyTextFallback(text)){
+      done();
+    } else {
+      fail();
+    }
+  });
+
+  function closePaste(){
+    $("pasteOverlay").classList.remove("show");
+    $("pasteText").value = "";
+  }
+  $("pasteRecordsBtn").addEventListener("click", function(){
+    $("pasteText").value = "";
+    $("pasteOverlay").classList.add("show");
+    setTimeout(function(){ $("pasteText").focus(); }, 50);
+  });
+  $("pasteCancelBtn").addEventListener("click", closePaste);
+  $("pasteOverlay").addEventListener("click", function(e){ if(e.target === this) closePaste(); });
+  $("pasteConfirmBtn").addEventListener("click", function(){
+    var raw = $("pasteText").value.trim();
+    if(!raw){
+      toast("복사한 기록을 먼저 붙여넣어 주세요.");
+      return;
+    }
+    var incoming;
+    try{ incoming = JSON.parse(raw); }catch(e){ incoming = null; }
+    if(!Array.isArray(incoming)){
+      toast("기록 형식이 아니에요. '기록 복사하기'로 복사한 내용을 그대로 붙여넣어 주세요.");
+      return;
+    }
+    var valid = incoming.filter(function(r){
+      return r && typeof r === "object" && r.id
+        && (r.type === "memo" || r.type === "place")
+        && typeof r.createdAt === "number";
+    });
+    if(!valid.length){
+      toast("가져올 기록이 없어요. 복사한 내용을 확인해주세요.");
+      return;
+    }
+    var snapshot = JSON.parse(JSON.stringify(records));
+    var byId = {};
+    records.forEach(function(r){ byId[r.id] = r; });
+    var added = 0;
+    valid.forEach(function(r){
+      var existing = byId[r.id];
+      if(!existing){
+        records.push(r);
+        byId[r.id] = r;
+        added++;
+      } else if((r.updatedAt || 0) > (existing.updatedAt || 0)){
+        Object.keys(existing).forEach(function(k){ delete existing[k]; });
+        Object.keys(r).forEach(function(k){ existing[k] = r[k]; });
+      }
+    });
+    if(!save()){
+      records = snapshot;
+      render();
+      return;
+    }
+    closePaste();
+    selectedDate = null;
+    render();
+    window.scrollTo({top:0, behavior:"smooth"});
+    toast(added
+      ? "기록 " + added + "개를 가져왔어요."
+      : "이미 있는 기록이라 새로 더해진 건 없어요.");
   });
 
   /* ---------- share (text only; the shell owns the link) ---------- */
   $("shareBtn").addEventListener("click", function(){
-    var data = { title:"나의 메모", text:"나의 메모 — 메모와 가고 싶은 곳을 기록해요.", url:"https://vivida2026.github.io/nayi-memo/" };
+    var data = { title:"나의 메모", text:"나의 메모 — 메모와 가고 싶은 곳을 기록해요." };
     if(navigator.share){
       navigator.share(data).catch(function(){});
     } else if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(data.text + " " + data.url).then(function(){
+      navigator.clipboard.writeText(data.text).then(function(){
         toast("소개 문구를 복사했어요.");
       }).catch(function(){ toast("이 브라우저에서는 공유를 지원하지 않아요."); });
     } else {
